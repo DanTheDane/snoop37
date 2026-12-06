@@ -852,10 +852,6 @@ UI_SMALL static void draw_foot(void)
     cv_text(236 - text_w(&FONT_S, ti), 20, &FONT_S, ti, C_GRAY);
     cv_blit(0, Y_FOOT);
 }
-/* SMK-37: the columns of a page shown this frame, a bit a knob (KNOB 1..4) with a label: the pads under those knobs
- * take the column's colour (ui_input.c ui_leds). 0 on every other screen, HOME's included */
-static uint8_t knob_hint;
-
 UI_SMALL static void draw_columns(void)
 {
     uint32_t c;

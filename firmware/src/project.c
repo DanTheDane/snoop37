@@ -727,7 +727,11 @@ UI_SMALL static void autosave_resume(void)              /* power-on: the project
     }
     drch_seed = 0;
     proj_apply(q, 1);
+#if BOARD_SMK37
+    song.sel = 0;                              /* SMK-37: power-on on track 1, whichever was selected */
+#else
     song.sel = (uint8_t)(q->sel < NTRK ? q->sel : 0u);
+#endif
     for (n = 0; n < NPART; n++)
         trk[n].engine = trk[n].eng_req;        /* (nothing sounds yet: no fade) */
 #endif

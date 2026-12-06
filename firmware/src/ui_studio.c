@@ -71,6 +71,7 @@ UI_SMALL static void te_dials(int32_t y0, const char *const lab[4], const char *
                      uint32_t sig, uint32_t *cache)
 {
     uint32_t k;
+    knob_hint = (uint8_t)((lab[0][0] != 0) | (lab[1][0] != 0) << 1 | (lab[2][0] != 0) << 2 | (lab[3][0] != 0) << 3);
     sig = studio_hash(sig, ui.msg_t ? ui.msg : "");
     for (k = 0; k < 4u; k++) {
         sig = studio_hash(sig * 7u + (uint32_t)ratio[k] + (ui.hot_t && ui.hot_col == k) * 5003u, lab[k]);

@@ -88,6 +88,10 @@ static struct {
     uint32_t graph_sig, head_sig, foot_sig, frame;
     uint8_t graph_top;           /* the graph strip's top G_OY rows hold something */
 } ui;
+/* SMK-37: the knobs with a setting on the screen this frame, a bit a knob (KNOB 1..4): a page's columns (ui_draw.c,
+ * not HOME's) or a dial strip (ui_studio.c te_dials: REC, TRACKS, DRUMS...). The pads under those knobs take the
+ * knob's colour (ui_input.c ui_leds); cleared at each frame's start (ui_draw) */
+static uint8_t knob_hint;
 
 UI_SMALL static const page_t *cur_page(void) { return &PAGES[ui.page]; }
 static int32_t accel(uint32_t role, int32_t s, int32_t range);   /* ui_input.c */
@@ -357,7 +361,11 @@ UI_SMALL static void go_home(void)
  * writes the sequencer: every pattern is the one the player records or enters. */
 
 /* the parts' sounds at power-on (engine, preset): bass, pad, lead */
+#if BOARD_SMK37
+static const uint8_t TRK_DEF[NPART][2] = {{4, 0}, {1, 0}, {2, 5}};   /* SMK-37: SAMPLE GRAND PNO, DIGITAL RHODES, PHASE CZ LEAD */
+#else
 static const uint8_t TRK_DEF[NPART][2] = {{0, 0}, {1, 0}, {4, 5}};   /* ANALOG 808 BOOM, DIGITAL RHODES, SAMPLE LOFI FLUTE */
+#endif
 UI_SMALL static uint32_t trk_def_engine(uint32_t i) { return i < NPART ? TRK_DEF[i][0] : 0u; }
 
 UI_SMALL static int seq_is_empty(const track_t *t) { return track_empty(t); }

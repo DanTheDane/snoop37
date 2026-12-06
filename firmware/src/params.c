@@ -104,7 +104,12 @@ static const param_desc_t TP[P_COUNT] = {
     [P_SCALE] = PE("SCL", N_SCALE, 0),
     [P_QUANT] = PE("QNT", N_QUANT, 0),
     [P_TRANS] = PD("TRN", F_SEMI, -24, 24, 0),
+#if BOARD_SMK37
+    [P_SLEN] = PD("LEN", F_STEPS, 1, NSTEP, 64),   /* SMK-37: 4 bars by default (a new project, NEW, the REC screen's
+                                                    * LENGTH); saved projects keep their own */
+#else
     [P_SLEN] = PD("LEN", F_STEPS, 1, NSTEP, 16),
+#endif
     [P_SDIV] = PE("DIV", N_SDIV, 2),
     [P_SSWING] = PD("SWG", F_SWING, 0, 100, 0),
     [P_SGATE] = PD("GATE", F_PCT, 1, 127, 64),
@@ -156,7 +161,11 @@ static void preset_extras(int16_t *p, const preset_t *pr)
 static const param_desc_t GP[G_COUNT] = {
     [G_BPM] = PD("BPM", F_BPM, 40, 240, 90),
     [G_SWING] = PD("SWING", F_SWING, 0, 100, 0),
+#if BOARD_SMK37
+    [G_CLOCK] = PE("CLICK", N_CLICK, 1),            /* SMK-37: REC by default (the click while recording) */
+#else
     [G_CLOCK] = PE("CLICK", N_CLICK, 0),            /* (the old CLK slot: projects keep their format) */
+#endif
     [G_TUNE] = PD("TUNE", F_INT, -50, 50, 0),
     [G_DTIME] = PE("TIME", N_DLY, 1),
     [G_DFDBK] = PD("FDBK", F_PCT, 0, 120, 60),
