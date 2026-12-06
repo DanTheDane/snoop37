@@ -53,7 +53,11 @@ static const char *const MI_NAME[MI_COUNT] = {"COLOR", "ZOOM",
 #else
                                               "KNOB ACCEL",
 #endif
+#if BOARD_SMK37
+                                              "LIGHTS", "PAD COLOR", "NOTES",
+#else
                                               "LIGHTS", "KEYS", "NOTES",
+#endif
 #if BOARD_SMK37
                                               "PAD LIGHT",
 #endif
@@ -131,6 +135,9 @@ UI_SMALL static const char *mi_value(uint32_t i, uint16_t *c)
     case MI_ACCEL: return knob_accel_off ? "OFF" : "ON";   /* (2.7) the knobs speed up with a fast turn */
     case MI_LIGHTS: return LIGHTS_NAME[lights_lvl % LIGHTS_N];
     case MI_KEYS:
+#if BOARD_SMK37
+        return PADC_NAME[pad_color % PADC_N];     /* SMK-37: PAD COLOR (smk_padlight.h) */
+#endif
         *c = lights_lvl ? C_HI : C_DIM;               /* (needs LIGHTS) */
         return KEYS_NAME[lights_keys % KEYS_N];
     case MI_NOTES: return lights_notes ? "ON" : "OFF";
@@ -228,7 +235,8 @@ UI_SMALL static void draw_menu(void)
 #endif
 #if BOARD_SMK37
     sig += vel_mode * 179424673u + trs_out * 373587883u + smo.dead * 573259391u + bend_up * 817504243u +
-           bend_dn * 941083987u + lim_classic * 1500450271u + knob_layout * 2147483647u + pad_light * 1000033u;
+           bend_dn * 941083987u + lim_classic * 1500450271u + knob_layout * 2147483647u + pad_light * 1000033u +
+           pad_color * 2750159u;
     sig += daw_on * 1000003u + daw_ch * 2000029u + daw_local * 3000017u + daw_user * 4000037u + daw_rel * 5000011u +
            daw_user_changed() * 6000047u + (ui.arm == MI_ARM_RESET && ui.arm_t) * 7000003u;
 #endif
@@ -517,8 +525,22 @@ UI_SMALL static void mi_set(uint32_t i, int32_t s)
             boot_logo = (uint8_t)((boot_logo + 1u) % BOOT_N);
         break;
 #endif
+#if BOARD_SMK37
+    case MI_KEYS:                                      /* PAD COLOR: right / left through the colours (stops at the
+                                                        * ends); OCT+ steps round (the pads follow at once) */
+        if (s > 0 && pad_color + 1u < PADC_N)
+            pad_color++;
+        else if (s < 0 && pad_color > 0u)
+            pad_color--;
+        else if (!s)
+            pad_color = (uint8_t)((pad_color + 1u) % PADC_N);
+        break;
+#endif
     case MI_LIGHTS:
-    case MI_KEYS: {                                    /* brighter / dimmer (stops at the ends); OCT+ steps round */
+#if !BOARD_SMK37
+    case MI_KEYS:
+#endif
+    {                                    /* brighter / dimmer (stops at the ends); OCT+ steps round */
         uint8_t *v = i == MI_LIGHTS ? &lights_lvl : &lights_keys;
         uint32_t n = i == MI_LIGHTS ? LIGHTS_N : KEYS_N;
         if (s > 0 && *v + 1u < n)

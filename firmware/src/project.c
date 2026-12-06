@@ -817,7 +817,7 @@ static void smkset_fill(smkset_t *s)
     s->bup = (uint8_t)bend_up_byte(bend_up);
     s->bdn = (uint8_t)bend_dn_byte(bend_dn, bend_up);
     s->lim = (uint8_t)(lim_classic != 0u);
-    s->klay = (uint8_t)(knob_layout != 0u);
+    s->klay = (uint8_t)((knob_layout != 0u) | (pad_color % PADC_N) << 1);   /* (bits 1..4: PAD COLOR) */
     s->padl = (uint8_t)(pad_light % PADL_N);
 #if SNOOP37
     s->boot = (uint8_t)(boot_logo % BOOT_N);
@@ -834,6 +834,7 @@ static void smkset_boot(void)                      /* after the settings (persis
         lim_classic = (uint8_t)(s.lim & 1u);
         knob_layout = (uint8_t)(s.klay & 1u);
         knob_layout_apply();
+        pad_color = (uint8_t)((s.klay >> 1) < PADC_N ? s.klay >> 1 : 0u);
         pad_light = (uint8_t)(s.padl < PADL_N ? s.padl : PADL_100);
 #if SNOOP37
         boot_logo = (uint8_t)(s.boot < BOOT_N ? s.boot : 0u);

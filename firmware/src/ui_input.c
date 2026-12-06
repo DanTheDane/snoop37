@@ -371,13 +371,21 @@ UI_SMALL static void ui_leds(void)
             }
         } else if (smk_pad_drums) {                /* DRUM KIT: the kit in the drum track's colour, a pad a sound: lit
                                                     * while it sounds or is held, the others dim (never dark) */
-            const uint8_t *dc = PAL[TRK_DRUM % NTRK];
-            uint32_t snd = keys_sounding(TDRUM);
+            uint32_t snd = keys_sounding(TDRUM), r, hm = 0;
+            uint16_t hk[16];
+            for (r = 0; r < 4u; r++)               /* a page's knobs: the pad under KNOB r (K5..K8, or K1..K4, KNOB
+                                                    * LAYOUT) in its column's colour (ui_draw.c knob_hint) */
+                if ((knob_hint >> r) & 1u)
+                    hk[knob_of(EN_K1 + r)] = TE_COL[r], hm |= 1u << knob_of(EN_K1 + r);
             for (c = 0; c < 16u; c++) {
+                uint32_t p = SMK_PAD_OF_WHITE(c), h = (hm >> p) & 1u ? hk[p] : 0u;
+                uint8_t dc[3] = {PADC_RGB[pad_color % PADC_N][0], PADC_RGB[pad_color % PADC_N][1], PADC_RGB[pad_color % PADC_N][2]};   /* PAD COLOR */
+                if (h)                             /* (RGB565 -> 8 bit) */
+                    dc[0] = (uint8_t)((h >> 8) & 0xF8u), dc[1] = (uint8_t)((h >> 3) & 0xFCu), dc[2] = (uint8_t)(h << 3);
                 if (((snd >> key_of_white(c)) & 1u) || ((pad_drum_on >> c) & 1u))
-                    padled_set(SMK_PAD_OF_WHITE(c), dc[0], dc[1], dc[2]);
+                    padled_set(p, dc[0], dc[1], dc[2]);
                 else
-                    padled_set(SMK_PAD_OF_WHITE(c), (uint8_t)(dc[0] * 3u >> 3), (uint8_t)(dc[1] * 3u >> 3), (uint8_t)(dc[2] * 3u >> 3));
+                    padled_set(p, (uint8_t)(dc[0] * 3u >> 3), (uint8_t)(dc[1] * 3u >> 3), (uint8_t)(dc[2] * 3u >> 3));
             }
         } else {                                   /* the track's colour: lit bright; playing, its steps normal */
             if (ui.layer == LY_PLAY && !kb_grid) { /* playing: the steps in reading order, the notes low at the bottom */

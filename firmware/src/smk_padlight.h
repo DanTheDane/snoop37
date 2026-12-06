@@ -15,6 +15,15 @@ static const char *const PADL_NAME[PADL_N] = {"100 %", "75 %", "50 %", "25 %"};
 #define PADL_KNEE 40u
 static uint8_t pad_light;                          /* menu PAD LIGHT (PADL_*; 0 = 100 %) */
 
+/* HOME menu > LIGHTS > PAD COLOR (the FM-1's KEYS row: the SMK-37's keys have no lights): the DRUM KIT pads' colour,
+ * ORANGE (the drum track's, as before) first. Kept in the SMK-37 settings (project.c smkset_t, klay's bits 1..4: 0 in
+ * data of earlier builds) */
+enum { PADC_N = 9 };
+static const char *const PADC_NAME[PADC_N] = {"ORANGE", "RED", "PINK", "PURPLE", "BLUE", "CYAN", "GREEN", "YELLOW", "WHITE"};
+static const uint8_t PADC_RGB[PADC_N][3] = {{255, 98, 26}, {255, 20, 20}, {255, 40, 140}, {150, 40, 255}, {40, 124, 255},
+                                            {20, 220, 255}, {30, 204, 112}, {255, 198, 24}, {200, 200, 200}};
+static uint8_t pad_color;                          /* menu PAD COLOR (0 = ORANGE) */
+
 static uint32_t padl_scale(uint32_t step) { return 256u - 64u * (step % PADL_N); }   /* s of 256 */
 
 /* one colour at setting step: r, g, b in place */

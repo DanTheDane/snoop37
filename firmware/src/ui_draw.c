@@ -852,6 +852,10 @@ UI_SMALL static void draw_foot(void)
     cv_text(236 - text_w(&FONT_S, ti), 20, &FONT_S, ti, C_GRAY);
     cv_blit(0, Y_FOOT);
 }
+/* SMK-37: the columns of a page shown this frame, a bit a knob (KNOB 1..4) with a label: the pads under those knobs
+ * take the column's colour (ui_input.c ui_leds). 0 on every other screen, HOME's included */
+static uint8_t knob_hint;
+
 UI_SMALL static void draw_columns(void)
 {
     uint32_t c;
@@ -1012,6 +1016,7 @@ static uint8_t vis_on, vis_shown_last, vis_name_t;   /* the visualiser (ui_vis.c
 UI_SMALL static void ui_draw(void)
 {
     ui.frame++;
+    knob_hint = 0;
     pads_tick();
 #if BOARD_SMK37
     if (daw_screen()) {                                 /* DAW mode, the mode's screen (ui_daw.c) */
@@ -1128,6 +1133,9 @@ UI_SMALL static void ui_draw(void)
     draw_head();
     felucca_dbg.stage = 4;
     draw_columns();
+    if (!ui.home)
+        knob_hint = (uint8_t)((ui.big_l[0][0] != 0) | (ui.big_l[1][0] != 0) << 1 | (ui.big_l[2][0] != 0) << 2 |
+                              (ui.big_l[3][0] != 0) << 3);
     felucca_dbg.stage = 5;
     draw_graph();
     ui_timers();
