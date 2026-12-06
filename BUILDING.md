@@ -16,6 +16,24 @@ distribution with the JieLi toolchain, and the three SDK files (below) in `build
 Set `SLOOP_WSL_DISTRO` (default `Ubuntu`) and `SLOOP_TOOLCHAIN` (a Linux path, default
 `/root/.jieli/toolchain`) if yours differ.
 
+## Docker only (macOS or Linux)
+
+Nothing but Docker (and git, which macOS has) on the host: the toolchain, the SDK files, Python with Pillow and
+a C compiler for the tests live in a `linux/amd64` image (`docker/Dockerfile`, about 700 MB; Rosetta on Apple
+silicon). The first run fetches the three AC79 SDK files with git into `docker/sdk/` (not committed) and builds the
+image `sloop-build`; later runs reuse it.
+
+```
+BOARD=smk37 SNOOP37=1 ./docker-build.sh     # Snoop37 for the SMK-37 Pro -> build/sloop-smk37.fwsc
+./docker-build.sh                           # the FM-1
+./docker-build.sh --tests                   # tests/run_tests.sh, after a build
+./docker-build.sh --shell                   # a shell in the image, the tree at /work
+REBUILD_IMAGE=1 ./docker-build.sh           # build the image again (a new toolchain)
+```
+
+The build options below (`BOARD`, `MODEL`, `SNOOP37`, `FELUCCA_*`) pass through. To remove everything:
+`docker image rm sloop-build` and `rm -rf docker/sdk build`.
+
 ## Prerequisites (macOS)
 
 - Python 3 with Pillow: `pip3 install Pillow`

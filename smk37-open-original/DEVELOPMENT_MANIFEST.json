@@ -1,0 +1,666 @@
+{
+    "schema":  1,
+    "kind":  "app-development-kit",
+    "release":  "V01",
+    "project_license":  "GPL-3.0-only WITH GPL-3.0-linking-exception",
+    "license_file":  "LICENSE.md",
+    "third_party_notices":  "THIRD_PARTY.md",
+    "binary_sdk_terms":  "THIRD_PARTY.md#binary-sdk",
+    "includes_binary_sdk":  true,
+    "includes_native_kernel_sources":  false,
+    "compiler_included":  false,
+    "files":  {
+                  ".gitattributes":  {
+                                         "bytes":  373,
+                                         "sha256":  "6d1f4c8acaef7bb1e05948ec55a083ec88de9cc428493b8ce33c18706a53e5ce"
+                                     },
+                  ".gitignore":  {
+                                     "bytes":  555,
+                                     "sha256":  "257fbdff9372737bdf50adaae7a590c659869dff66d27b1d178aa563c71afda7"
+                                 },
+                  "app/audio_output.c":  {
+                                             "bytes":  2252,
+                                             "sha256":  "a3d932bf0479dc276bc6db93b5c2ef15c9b5292c3c29ed59449677afe452d62e"
+                                         },
+                  "app/audio_output.h":  {
+                                             "bytes":  437,
+                                             "sha256":  "38eb4301619684ffb545847aa8af379977acfb1f3b95db896d2d8015ace2849f"
+                                         },
+                  "app/board/audio.c":  {
+                                            "bytes":  4718,
+                                            "sha256":  "965aa8ae04d8dafb3110ec59745c9e1197352fa3b2b7d8e346fd2d2904b058c5"
+                                        },
+                  "app/board/fm1_audio.h":  {
+                                                "bytes":  2076,
+                                                "sha256":  "325f0d9fe99d6c038e6efed1b32fdafd97576af9e6c552dce222e60f061712be"
+                                            },
+                  "app/board/fm1_gpio.h":  {
+                                               "bytes":  587,
+                                               "sha256":  "4107b4cdea8b5e214ba5f675db01b781496cf05fe7d79d2c1e1187aea57d6fcb"
+                                           },
+                  "app/board/fm1_lcd_hw.h":  {
+                                                 "bytes":  2001,
+                                                 "sha256":  "75aeeb79c2cf62827a4ae86453587aa0bab4b9355d7c8a8fb18b5cce1ccfded1"
+                                             },
+                  "app/board/lcd.inc":  {
+                                            "bytes":  4281,
+                                            "sha256":  "b7c4d23901916c3298c40511525d093a277670fccc5af0208fbf8f8ac381b0e9"
+                                        },
+                  "app/board/panel.c":  {
+                                            "bytes":  3000,
+                                            "sha256":  "7cd2526a11f4ee1d5c50bba8444346bbd774bafdc550a49177b84cf5dcb1d628"
+                                        },
+                  "app/board/scan.c":  {
+                                           "bytes":  31817,
+                                           "sha256":  "eaece413fd178e60f9d198444f3e01515fc1ad8fc24ea50840f10a060838dab9"
+                                       },
+                  "app/board/smk37_hw.h":  {
+                                               "bytes":  4006,
+                                               "sha256":  "077672d073fc9837b6137bcbbd2ed8c2dbb8e0126a30a6551791dc9e54fb34b9"
+                                           },
+                  "app/clock_sync.h":  {
+                                           "bytes":  3443,
+                                           "sha256":  "81308a422cdb51580bd3b381194e17139f28e46fe78bee1db8f7257ba30faeb5"
+                                       },
+                  "app/factory_dx7.inc":  {
+                                              "bytes":  87336,
+                                              "sha256":  "e6e7cf416f58dd31d6344c14b42c3ab471d3ed85b54a9fad9761c8a77aa9c6e2"
+                                          },
+                  "app/factory_dx7_packed.inc":  {
+                                                     "bytes":  34750,
+                                                     "sha256":  "37a36b66d62c9ed14506925f4ed8be3dedfd22e5cef34d5f39398cbbd7aff1e1"
+                                                 },
+                  "app/fm_factory.c":  {
+                                           "bytes":  1077,
+                                           "sha256":  "2635a73afef414af1db5c5e1acfe41e0893b9916fa5dc0ba6b8ddabcfff51041"
+                                       },
+                  "app/fm_library.c":  {
+                                           "bytes":  7939,
+                                           "sha256":  "f88306d669209b3a1a721c2327d7944178bd367a49ffee44cb052dee7285b73e"
+                                       },
+                  "app/fm_patch.h":  {
+                                         "bytes":  904,
+                                         "sha256":  "23653c03cacf3fd9cd4a56e8cc6f3ce7f6b0b22cf1185f74d8ed98b4d36a86f1"
+                                     },
+                  "app/instrument.h":  {
+                                           "bytes":  22158,
+                                           "sha256":  "691cfd3cfbf607ad9b075c0ab0013722978b3127e55716cf76e15d585e465102"
+                                       },
+                  "app/midi_router.c":  {
+                                            "bytes":  17849,
+                                            "sha256":  "58d008bf23453f8d1db8a86aefda5b7a4dd405738fdba3ff7fd7a6623513c132"
+                                        },
+                  "app/presets.c":  {
+                                        "bytes":  16500,
+                                        "sha256":  "7b8442692d62eee43f641f5e9bbe042a465e70e4bb30b798d37e45cb6303271f"
+                                    },
+                  "app/project.c":  {
+                                        "bytes":  37784,
+                                        "sha256":  "1b981957a7956819ddf2ee408d3839495d23e55b6d596c424445fe0331025d7a"
+                                    },
+                  "app/samples.c":  {
+                                        "bytes":  7830,
+                                        "sha256":  "a199b04c254350c199ca27c7ef9d40b42d9a8242863e8646348cbe20c068a9b4"
+                                    },
+                  "app/screen.c":  {
+                                       "bytes":  163867,
+                                       "sha256":  "33e3ca38f940e85f2cbccb4e7431c5ad7a820a8139f7584e79697abf64ba152e"
+                                   },
+                  "app/smk37_controls.c":  {
+                                               "bytes":  15017,
+                                               "sha256":  "84631e8eb7e4e0e40faa8c0ae2cb0cdc803565c2adf303d62dfb23c6b67c35d8"
+                                           },
+                  "app/smk37_controls.h":  {
+                                               "bytes":  1555,
+                                               "sha256":  "f89372653d9f213d8bcb9da97e1646a4c862a3c0c1eb75a266fc52928ecd9776"
+                                           },
+                  "app/synth/bass303.h":  {
+                                              "bytes":  650,
+                                              "sha256":  "47e90ae5a34f679c701e1d3f8f4bea0a8b7042d6a2b15dadb2951ea9ef0d972b"
+                                          },
+                  "app/synth/drum808.h":  {
+                                              "bytes":  405,
+                                              "sha256":  "e15b18600aefb1b7b7e369d4e97118d02139f315d3ff709372372226948c6482"
+                                          },
+                  "app/synth/engine.h":  {
+                                             "bytes":  458,
+                                             "sha256":  "34c09dcfec237e7527633303cce1038f854aa9e6faf8236e1ea8984958cda69f"
+                                         },
+                  "app/synth/fm1_param.h":  {
+                                                "bytes":  330,
+                                                "sha256":  "8fe56e84bf360b04ed64c992209232fc7a7e432e31c3b5c378bd419b80a2c279"
+                                            },
+                  "app/synth/sampledrum.h":  {
+                                                 "bytes":  1120,
+                                                 "sha256":  "2f0f760c4761c71f25edae9ac78915d4362dd4ca31330ffd528bfe93e89b655b"
+                                             },
+                  "app/track_session.inc":  {
+                                                "bytes":  6867,
+                                                "sha256":  "2ed9db126adbce0a50292ac258ff715a18302c1562b2e15768b0e5248307017d"
+                                            },
+                  "app/transfer.c":  {
+                                         "bytes":  14188,
+                                         "sha256":  "814b6ca73fed96ed414c9b797e27dbf5642b9f52207ecb1dc20809895a63e429"
+                                     },
+                  "app/tuning_hook.h":  {
+                                            "bytes":  425,
+                                            "sha256":  "1c969685f6f4b4a73613ae4726cfeb38a547758c48e97ef19287b078b5fc883c"
+                                        },
+                  "app/version.h":  {
+                                        "bytes":  270,
+                                        "sha256":  "8d152aecac00ab8a9b1a9a4cf5f6c79be54bf5ee8d07e14530a0d949dba87441"
+                                    },
+                  "build.bat":  {
+                                    "bytes":  1151,
+                                    "sha256":  "a3e7e939129a1dc6963dd477832f6a38c0972bbe2664da4f66842cd0f5cb74f3"
+                                },
+                  "HOSTING.md":  {
+                                     "bytes":  1548,
+                                     "sha256":  "0c2aa06781d215f01eebef7d53e945f28e36dcb8ac99b7d90a3136f4b02a51ea"
+                                 },
+                  "LICENSE.md":  {
+                                     "bytes":  38460,
+                                     "sha256":  "0c192c8d92ec61b43a425373f00c20c6614b958db798f164d13ff256c186c212"
+                                 },
+                  "README.md":  {
+                                    "bytes":  8047,
+                                    "sha256":  "fa66c1cdcb376a3021e18937f77f29f8241423dc139ec8f9b212ddb1fa671af1"
+                                },
+                  "README.zh-CN.md":  {
+                                          "bytes":  7376,
+                                          "sha256":  "1ac8047d904d2df69be27f72a50a170f46b8e85386c52315100522ab60729515"
+                                      },
+                  "sdk/Build.ps1":  {
+                                        "bytes":  33875,
+                                        "sha256":  "3feed890adb6e1b0e8480ed0d45d93b2432bf20c5c932af9cba8b49fa00643d8"
+                                    },
+                  "sdk/config/layout.h":  {
+                                              "bytes":  439,
+                                              "sha256":  "a00c6e7f0c1f7f6b4f166168f9dd8d29184295d176370409af7b19768a92459f"
+                                          },
+                  "sdk/config/linker.ld.in":  {
+                                                  "bytes":  12586,
+                                                  "sha256":  "2c453b48f4ba8169de37615f9240f2ebd207fdfc28a2804276f6d14651c0057c"
+                                              },
+                  "sdk/firmware/SMK37-Elite-V16.fwsc":  {
+                                                            "bytes":  705236,
+                                                            "sha256":  "b2ee38abfef3ae922e4eecdb8a551e14345300ae6f270265feacd33b6ef99cb6"
+                                                        },
+                  "sdk/firmware/SMK37-Pro-V16.fwsc":  {
+                                                          "bytes":  705252,
+                                                          "sha256":  "2d98ce72530e71d617384963423820536f094501299e2cfec0a8d3c3fb6bcfb0"
+                                                      },
+                  "sdk/I18n.js":  {
+                                      "bytes":  142185,
+                                      "sha256":  "04f5502c80ae57e16eaece9a78ec8f9e047751077591145ac5e98c19a9740308"
+                                  },
+                  "sdk/include/fm1.h":  {
+                                            "bytes":  8771,
+                                            "sha256":  "6a045469bfa41e82732f76c715f1b0c975c45c5f7d11617bf7135f7c37a0b2ee"
+                                        },
+                  "sdk/include/fm1_audio_io.h":  {
+                                                     "bytes":  1279,
+                                                     "sha256":  "3c82758517f004ce02b1c0d89cadad4dc1e43d6b06f747daa6e8754c736e05df"
+                                                 },
+                  "sdk/include/fm1_block.h":  {
+                                                  "bytes":  298,
+                                                  "sha256":  "25be4238581552b1c9075f0ea51f919d353faaa8349e6f11f6bf268b6c96fa60"
+                                              },
+                  "sdk/include/fm1_device.h":  {
+                                                   "bytes":  1551,
+                                                   "sha256":  "d927c7cdc0d46cfc0520effcef9971798a2cbc3147a7ccef56ed53d251f564a1"
+                                               },
+                  "sdk/include/fm1_engine_control.h":  {
+                                                           "bytes":  1051,
+                                                           "sha256":  "1ff4ec2534bd465355c03e4ae3b205cabf213f81fb273df8cbac39b82112bb31"
+                                                       },
+                  "sdk/include/fm1_sea.h":  {
+                                                "bytes":  1308,
+                                                "sha256":  "ced50bc6a08ba6e2364c70582cfdef66304bc35e1588c25f68955d08156e058f"
+                                            },
+                  "sdk/include/libc/_ansi.h":  {
+                                                   "bytes":  4422,
+                                                   "sha256":  "23f037ac02d11b96414cba12fd72b212d1c990ac54a2ab457dccd255fc70ca6a"
+                                               },
+                  "sdk/include/libc/alloca.h":  {
+                                                    "bytes":  518,
+                                                    "sha256":  "34bc1c7514e62b96d75240afc55a43d578d0cd8bb7121c0d5d2f0871f4934753"
+                                                },
+                  "sdk/include/libc/assert.h":  {
+                                                    "bytes":  1291,
+                                                    "sha256":  "09dc44e26a5b8bfd77a519a29e455405e38271d1cf467e30d816ac81cc0de6c2"
+                                                },
+                  "sdk/include/libc/errno.h":  {
+                                                   "bytes":  174,
+                                                   "sha256":  "53d288d669b43f2341048bf58bc5e6e46a5cfbe68c6d296a3b2e2f1378ac3ca8"
+                                               },
+                  "sdk/include/libc/inttypes.h":  {
+                                                      "bytes":  7975,
+                                                      "sha256":  "6505e4661150d9442ddabdf0d701165996c44d8c6eaeb6ce051848fd118b70cc"
+                                                  },
+                  "sdk/include/libc/limits.h":  {
+                                                    "bytes":  3995,
+                                                    "sha256":  "a3be44ce49285d4717af3ec7b6c153276bebb8071a767c1a7b44fcbfcb1b7dfb"
+                                                },
+                  "sdk/include/libc/machine/_default_types.h":  {
+                                                                    "bytes":  5833,
+                                                                    "sha256":  "76569c9dcd2ede45e1e2a132824af881785b17262cc805c8094149e4bab05f9b"
+                                                                },
+                  "sdk/include/libc/machine/_types.h":  {
+                                                            "bytes":  112,
+                                                            "sha256":  "44544ecbbc10c8aa58ca2da6d0617ffeee5af847af24515ab108c8218d6d92c8"
+                                                        },
+                  "sdk/include/libc/machine/fastmath.h":  {
+                                                              "bytes":  2869,
+                                                              "sha256":  "07434f34e90ff9c0cc39d4e43da9cd82c0d5be8b4eea76666b2b1b0469ec3fa5"
+                                                          },
+                  "sdk/include/libc/machine/ieeefp.h":  {
+                                                            "bytes":  8713,
+                                                            "sha256":  "38050e367684294edd0ca2d41725c461aead8f22228e3e910f1b2bd5f94b0947"
+                                                        },
+                  "sdk/include/libc/machine/malloc.h":  {
+                                                            "bytes":  138,
+                                                            "sha256":  "c6e33eb2fa8cf9038cf4114d87df62468b476caffb045f33949ba97fcaf78a79"
+                                                        },
+                  "sdk/include/libc/machine/stdlib.h":  {
+                                                            "bytes":  138,
+                                                            "sha256":  "43552e520d412993325ba62cb496839cd03fd46b0df67149a5ccbe1b95c45fdd"
+                                                        },
+                  "sdk/include/libc/machine/time.h":  {
+                                                          "bytes":  363,
+                                                          "sha256":  "7b75b73637769f9113e1e8bc025a6c967e80a6a70a90fd1cdad5df1bf0267776"
+                                                      },
+                  "sdk/include/libc/machine/types.h":  {
+                                                           "bytes":  725,
+                                                           "sha256":  "7810aafb08f316578019252afef37b52d2eb6b5f3437f8942494193a970b17f3"
+                                                       },
+                  "sdk/include/libc/malloc.h":  {
+                                                    "bytes":  4311,
+                                                    "sha256":  "959d5775f4ae11a6375fa796d155c98c02cb473fd9d3cc455ea31901353fe07b"
+                                                },
+                  "sdk/include/libc/math.h":  {
+                                                  "bytes":  20062,
+                                                  "sha256":  "b50ad49ff095128aa05707113373ce01fbf7f3a0c6ea6b3823777485d95bdff0"
+                                              },
+                  "sdk/include/libc/newlib.h":  {
+                                                    "bytes":  6777,
+                                                    "sha256":  "c00432a46fb45341d8a3fe2bac4a1b64b656c157ff3b01336408ecc724bb1314"
+                                                },
+                  "sdk/include/libc/stdint.h":  {
+                                                    "bytes":  12941,
+                                                    "sha256":  "242438cbdba1184b6b177362095175e6d04977a39e48bd63a77d64f02be76a66"
+                                                },
+                  "sdk/include/libc/stdio.h":  {
+                                                   "bytes":  30761,
+                                                   "sha256":  "cb2b817c50d9c00902355b9c8e9a5ea9a6f290067ac7916162c686a8792ce2f6"
+                                               },
+                  "sdk/include/libc/stdlib.h":  {
+                                                    "bytes":  11460,
+                                                    "sha256":  "1eb924828b5cc9ab686205a527cc6a4ed3631d0d7e5fc6628f5e05a73d2889fb"
+                                                },
+                  "sdk/include/libc/string.h":  {
+                                                    "bytes":  6089,
+                                                    "sha256":  "b13f0d1cb887877bbdecfd82e27f1689105234c0c21f5ca209d3d77f367588fe"
+                                                },
+                  "sdk/include/libc/strings.h":  {
+                                                     "bytes":  969,
+                                                     "sha256":  "0965685b6e0fa97da37df2d2a6b3b8f291e9bf461360d85ffaac4154fff69786"
+                                                 },
+                  "sdk/include/libc/sys/_intsup.h":  {
+                                                         "bytes":  1936,
+                                                         "sha256":  "5ece749b7a4bd47869507fb321625054fecf026c7044142002ca528e2154d336"
+                                                     },
+                  "sdk/include/libc/sys/_stdint.h":  {
+                                                         "bytes":  938,
+                                                         "sha256":  "1b71da155b8f13896bf38962af86d397c770b224506977950780aab3080ae933"
+                                                     },
+                  "sdk/include/libc/sys/_timespec.h":  {
+                                                           "bytes":  2018,
+                                                           "sha256":  "914e5f0ae76b7151d3603a744d086cbd7c4094c473522dd565a117220eeb0153"
+                                                       },
+                  "sdk/include/libc/sys/_timeval.h":  {
+                                                          "bytes":  2990,
+                                                          "sha256":  "8e77ef927d01da428ee9eaf5bd74b66d95f47a55e9d6286b252f7c97ffe1e3f5"
+                                                      },
+                  "sdk/include/libc/sys/_types.h":  {
+                                                        "bytes":  2018,
+                                                        "sha256":  "71f611dbbbb6a9f7564f61ba63305bc22426b96d97e32b566e54f08a4c90377b"
+                                                    },
+                  "sdk/include/libc/sys/cdefs.h":  {
+                                                       "bytes":  22905,
+                                                       "sha256":  "ef96b3103d192fa94526aa71cccfe859b4dbd57a7d0584edc6aab2321390a017"
+                                                   },
+                  "sdk/include/libc/sys/config.h":  {
+                                                        "bytes":  6903,
+                                                        "sha256":  "1ec11bdd0cd4b96fe3df47dcefb9ad4a52a5454d21d1c4ed8eb83ee295ecb054"
+                                                    },
+                  "sdk/include/libc/sys/errno.h":  {
+                                                       "bytes":  7448,
+                                                       "sha256":  "d3f45020411ae2fc21c5a78fc3a283f0595af2ab290639454391e7152dae6503"
+                                                   },
+                  "sdk/include/libc/sys/features.h":  {
+                                                          "bytes":  8144,
+                                                          "sha256":  "b15e1703d73ca308c492289e2cdc7a6d6f88b1e38e831537259e2eb80b36b44a"
+                                                      },
+                  "sdk/include/libc/sys/lock.h":  {
+                                                      "bytes":  804,
+                                                      "sha256":  "5fa7567720992cd0a8d40daa9f7d2132348929c626b2d7868ff165b664627bde"
+                                                  },
+                  "sdk/include/libc/sys/reent.h":  {
+                                                       "bytes":  25031,
+                                                       "sha256":  "cb8a6daff2d636850b29645fb20305c118e9b8dc76e50afd206cc987a291a38d"
+                                                   },
+                  "sdk/include/libc/sys/stdio.h":  {
+                                                       "bytes":  807,
+                                                       "sha256":  "385274f6dab269e62eaf01958ffda157098cab7c78ecec8f73d8e801af9527f6"
+                                                   },
+                  "sdk/include/libc/sys/string.h":  {
+                                                        "bytes":  116,
+                                                        "sha256":  "b7164ee36ccb0a08bc27c7e381ea417c97d8c3fd3157de62b75d2a6bf7a0a589"
+                                                    },
+                  "sdk/include/libc/sys/time.h":  {
+                                                      "bytes":  12435,
+                                                      "sha256":  "965bbadd6c7d0ac5edf76ae499bcc2b35e39f45f78b7da744860656f03e7fd63"
+                                                  },
+                  "sdk/include/libc/sys/timespec.h":  {
+                                                          "bytes":  2417,
+                                                          "sha256":  "8961ba619277fbe01d7e7e3c30f6b9e199070a5cf6a0cf07a044a0115a76bfb1"
+                                                      },
+                  "sdk/include/libc/sys/types.h":  {
+                                                       "bytes":  14210,
+                                                       "sha256":  "a98e53872428b3e8f26433985f0af9239e6fdb0ba8a5399acdf2506c49420d28"
+                                                   },
+                  "sdk/include/libc/sys/unistd.h":  {
+                                                        "bytes":  21336,
+                                                        "sha256":  "9c662aee2a5d03e7418b69e1d650842e5f3081b6931700e34225bdec69bab7e3"
+                                                    },
+                  "sdk/include/libc/time.h":  {
+                                                  "bytes":  7489,
+                                                  "sha256":  "9014db9c131fa083ff6ba2d99d8f9bf629bfa497b97af93925a9510156c817ee"
+                                              },
+                  "sdk/include/libc/unistd.h":  {
+                                                    "bytes":  89,
+                                                    "sha256":  "19f31553182c4d649dd0d6301ffdbb5b4d7903b28373dd070a553798b41f524f"
+                                                },
+                  "sdk/include/smk37_board.h":  {
+                                                    "bytes":  1000,
+                                                    "sha256":  "4350f5c7accad2c85c9e4e767df0ef57ddc477b7087ce17888b163b2566147e5"
+                                                },
+                  "sdk/lib/libc.a":  {
+                                         "bytes":  188626,
+                                         "sha256":  "fcea6ec66162a5173db4626f4c98d63c2873c80ac48c849efbe0fd223fe94a58"
+                                     },
+                  "sdk/lib/libcompiler_rt.a":  {
+                                                   "bytes":  114778,
+                                                   "sha256":  "c2116a5e2557bbfd1181a5f4db28d271f2d3df3b47743ab1d4311323c8f8e251"
+                                               },
+                  "sdk/lib/libfm1_engine.a":  {
+                                                  "bytes":  1466560,
+                                                  "sha256":  "a0acbcf25273225b2224aca4964ba7491d2b0f326af9abd2da366f9ecbdd9527"
+                                              },
+                  "sdk/manifest.json":  {
+                                            "bytes":  11610,
+                                            "sha256":  "9956fb209abdf248cfe1e5404ecf1e70eb582439133dbb8510823b39589e65cd"
+                                        },
+                  "sdk/Package.cs":  {
+                                         "bytes":  10082,
+                                         "sha256":  "1830bd7a3a0043f9d1df42d3903561601fa1618416e75448d2b721209af5b04d"
+                                     },
+                  "sdk/Samples.js":  {
+                                         "bytes":  17352,
+                                         "sha256":  "b6ac9cba6b30fadb1ed34526586369b8eac9695c262253e4874aa48a3db4c26d"
+                                     },
+                  "sdk/Simulator.js":  {
+                                           "bytes":  76256,
+                                           "sha256":  "b36cad9a39ff9242d7d81510454555a406f445b602bfab6768e540c2c415e0f0"
+                                       },
+                  "sdk/synth.json":  {
+                                         "bytes":  5902,
+                                         "sha256":  "eb5dac7a1a82640176cbee2bd4a06a1c321061ffe037b8c66e926bbc4c219f79"
+                                     },
+                  "sdk/tools/pack/boot-config.bin":  {
+                                                         "bytes":  721,
+                                                         "sha256":  "f0eb786eb54b263b8ad9c93f92151f6b721f4d050d98385d8fdd5ebeed12a51e"
+                                                     },
+                  "sdk/tools/pack/cfg_tool.bin":  {
+                                                      "bytes":  383,
+                                                      "sha256":  "276579954f076886a6a7694f65dc71c034a63a2c204b76749065c0ac7b010d1b"
+                                                  },
+                  "sdk/tools/pack/ota.bin":  {
+                                                 "bytes":  19969,
+                                                 "sha256":  "ef1f2db89b011fa53e71df363f0122de0ea896618c53fb53e8da676322004541"
+                                             },
+                  "sdk/tools/pack/uboot.boot":  {
+                                                    "bytes":  14488,
+                                                    "sha256":  "b88747cb72afc554d6ca078594a89f4fdcea5a74d26345b633f8e2524e7e3415"
+                                                },
+                  "sdk/Update.html.in":  {
+                                             "bytes":  142906,
+                                             "sha256":  "99ec567535ba4240f5d12b617eea918ca74436498d63acf355a5b93263db78ad"
+                                         },
+                  "sdk/WebUpdate.js":  {
+                                           "bytes":  48414,
+                                           "sha256":  "ffe1063a35aafba559025c257b73e5b8340d3d6ded0be6a8f940505902dfbd49"
+                                       },
+                  "THIRD_PARTY.md":  {
+                                         "bytes":  143040,
+                                         "sha256":  "69efb6a6d66c74a86ae5bb5353e95195bf8b2ece9f0491e902a6855477eebdb1"
+                                     },
+                  "third_party/synth/bass303.c":  {
+                                                      "bytes":  7592,
+                                                      "sha256":  "edb988b6c3512a25bdcd878cb5046502f6ff56ca0aebd4a427e96d8b48afe294"
+                                                  },
+                  "third_party/synth/bass303.h":  {
+                                                      "bytes":  2005,
+                                                      "sha256":  "82fb20bf30ce03a7635062c4832e0104eb4729c3f6494c9dd66e389faf2131be"
+                                                  },
+                  "third_party/synth/bass303_state.h":  {
+                                                            "bytes":  1251,
+                                                            "sha256":  "bbc98118eb69fcac30e91e9f228053b43ddbf9186d20c3e38dbfebd111d3a23b"
+                                                        },
+                  "third_party/synth/drum808.c":  {
+                                                      "bytes":  16787,
+                                                      "sha256":  "3fa331eac117d0c8b6d61272681312f4dc7b6efb73e5e9c47dca59febcac930a"
+                                                  },
+                  "third_party/synth/drum808.h":  {
+                                                      "bytes":  2356,
+                                                      "sha256":  "4578387831fca632091ddee1ead382619ae21b0d22fb289bc156af1722eb388b"
+                                                  },
+                  "third_party/synth/drum808_state.h":  {
+                                                            "bytes":  1610,
+                                                            "sha256":  "e33dd154f2991526f2fe63bcb4c284731dce86d2c88cb8fb819f0778d7d46276"
+                                                        },
+                  "third_party/synth/dsp_math.h":  {
+                                                       "bytes":  3930,
+                                                       "sha256":  "30f887ba577e1c1118d70fee9e8bb9d2057d8406eb199aba222c0e2f7bec5218"
+                                                   },
+                  "third_party/synth/emu2149.c":  {
+                                                      "bytes":  15443,
+                                                      "sha256":  "bd6f6eab1966ad83ae70369b28c7eb2b8adb6f2c9168a6077dc0e25b6cf7cc99"
+                                                  },
+                  "third_party/synth/emu2149.h":  {
+                                                      "bytes":  2398,
+                                                      "sha256":  "4bfef8abef9ff40c1b0e77149f9d3baf0c5d7b7cf092bb08a34db3d4a669f7ab"
+                                                  },
+                  "third_party/synth/engine.h":  {
+                                                     "bytes":  269,
+                                                     "sha256":  "71d9d2816e3357018e89e36cf127845241f0c90e49ba55c82ab56929f694db70"
+                                                 },
+                  "third_party/synth/fixed.h":  {
+                                                    "bytes":  1764,
+                                                    "sha256":  "dca8477d3be3a22439541f1a97b827d9ec630f2b8eba4aa577f00ecd6962f9d0"
+                                                },
+                  "third_party/synth/pluck.c":  {
+                                                    "bytes":  8937,
+                                                    "sha256":  "224763240ca388c3e6b1f0ea964b07dcb4fcbac07621e8155b0bf7285ab6162f"
+                                                },
+                  "third_party/synth/pluck.h":  {
+                                                    "bytes":  1163,
+                                                    "sha256":  "1275e911f8736d6541a84fa4845cad20c48216e6ef53de6dc2002ba1dae22090"
+                                                },
+                  "third_party/synth/psg.h":  {
+                                                  "bytes":  1407,
+                                                  "sha256":  "638ef873c6b631dbf7d30c7c6a63b3539f47da0ee9b299c7c6e5756978005b8c"
+                                              },
+                  "third_party/synth/sampledrum.h":  {
+                                                         "bytes":  2088,
+                                                         "sha256":  "4e7692b8e7dd9c7668e37cadce6c7add81ee3a76625195ea590d97a7c2b5812d"
+                                                     },
+                  "third_party/synth/voices.h":  {
+                                                     "bytes":  2207,
+                                                     "sha256":  "d7b2cde087756b1a6904e0f7eebd80c1823fd842e4bf69c0a7abd8670991e9e9"
+                                                 },
+                  "tools/Build-Hosted.cjs":  {
+                                                 "bytes":  3851,
+                                                 "sha256":  "0ee1c9f3c81b3c40acfb575973ebb7145270aef85d00cad3f932fe29073d3244"
+                                             },
+                  "tools/Build-Web.ps1":  {
+                                              "bytes":  9803,
+                                              "sha256":  "986373d468d8a8252c674932af44c1eb4f32eb69961cebf87ce19f8f45a6d5cf"
+                                          },
+                  "tools/Pack-Factory.py":  {
+                                                "bytes":  2706,
+                                                "sha256":  "816922d4425c8b9feb06e3151046a392a7b40c4782c95455622fa3a5471058cf"
+                                            },
+                  "web/engine/edit.c":  {
+                                            "bytes":  20800,
+                                            "sha256":  "806046f11c5bacb4e55a4e76fbe3cdd5be7da82bbb1ad45c1fa1bd488466a691"
+                                        },
+                  "web/engine/effects.c":  {
+                                               "bytes":  3671,
+                                               "sha256":  "fbf2f5475925c75763be5f96a86f9eb2822651adb6ca8fc555a2dab2d1a1eb43"
+                                           },
+                  "web/engine/internal.h":  {
+                                                "bytes":  1602,
+                                                "sha256":  "709f13ed143619e7c8d857a5962b2cd560341e3417888e72302a91b901ea1389"
+                                            },
+                  "web/engine/sequencer.c":  {
+                                                 "bytes":  33292,
+                                                 "sha256":  "8cd2df17ba968234315d330ee78be3639c814c1cb5418ac78cb6a96a74865158"
+                                             },
+                  "web/engine/Simulator.c":  {
+                                                 "bytes":  25508,
+                                                 "sha256":  "f6f49da5287c1aa9dc5dfa16d046c1473c81b40b111b3c85b3dba2da849222ab"
+                                             },
+                  "web/engine/sound.c":  {
+                                             "bytes":  99436,
+                                             "sha256":  "35a3aeca0aba94d52493a9ded2bef0c6c19b20efdab93851712540484e4267b1"
+                                         },
+                  "web/synth/adsr.c":  {
+                                           "bytes":  4229,
+                                           "sha256":  "32cfa1ee7d65fe5916c1be6b8525b8d06f76868184226e6ae3755243ae9891fc"
+                                       },
+                  "web/synth/adsr.h":  {
+                                           "bytes":  1112,
+                                           "sha256":  "95b6aebdba41a416332ba4d19b9f075b9a6f4dc50cf05ad6e75ca8d308322c08"
+                                       },
+                  "web/synth/demo_bank.h":  {
+                                                "bytes":  6555,
+                                                "sha256":  "b0a7e8b1323b83307dd2b86ee33bf21d7f5422f7be54b2099d00692f5108293a"
+                                            },
+                  "web/synth/dx7core.c":  {
+                                              "bytes":  11556,
+                                              "sha256":  "ef5daf8a31ccaace7cadc438c3737470be69668b13c23ab2b83f839cff5a5da9"
+                                          },
+                  "web/synth/dx7core.h":  {
+                                              "bytes":  505,
+                                              "sha256":  "3dcee609f125a8e88eec20bf0d38f63f4d8b44c22f6eec9a283167ff3973f3c9"
+                                          },
+                  "web/synth/dx7ctrl.h":  {
+                                              "bytes":  739,
+                                              "sha256":  "673dcf6ffbbb75c4d7da47d87c9bc6e947c1e34d7f14ecfa244c474d5d072489"
+                                          },
+                  "web/synth/dx7env.c":  {
+                                             "bytes":  2147,
+                                             "sha256":  "056eebf3116cf43f60527640fa5fc35873b4ab931e4e29dd2f881392b9d84cf1"
+                                         },
+                  "web/synth/dx7env.h":  {
+                                             "bytes":  790,
+                                             "sha256":  "189ee063d4a5bd2a5810fc1896f83399a6df1dc392e81ddd1d980d419be1b53c"
+                                         },
+                  "web/synth/dx7lfo.c":  {
+                                             "bytes":  2267,
+                                             "sha256":  "283cdc5916c4725bdbc43f9d7e62c1d49a29995f4a36622b24b59b4ec04b9b9d"
+                                         },
+                  "web/synth/dx7lfo.h":  {
+                                             "bytes":  596,
+                                             "sha256":  "c200af6ce0089d86c12d8f16b64f84bf434b63b10d8787267df03a0561295a99"
+                                         },
+                  "web/synth/dx7math.c":  {
+                                              "bytes":  26207,
+                                              "sha256":  "69093924ded2ed22ce8ce20eec2032e6abb4c259239b732956640afc6f4cd9ac"
+                                          },
+                  "web/synth/dx7math.h":  {
+                                              "bytes":  361,
+                                              "sha256":  "03752d60d6ee95070cdfd397b9cc5644fbeee333da985f96e0232eb0a82773b9"
+                                          },
+                  "web/synth/dx7note.c":  {
+                                              "bytes":  11030,
+                                              "sha256":  "27f28fd09973d0c05952b7acd6296bd3d58f5daeb3f3fd0606ecc7d7437d302d"
+                                          },
+                  "web/synth/dx7note.h":  {
+                                              "bytes":  1736,
+                                              "sha256":  "e50ee40d73eca4cf8584ff62c5e83c2ba622b3b208f4aef7d08f4ace55254c25"
+                                          },
+                  "web/synth/dx7pitchenv.c":  {
+                                                  "bytes":  3017,
+                                                  "sha256":  "32365a64bd39bd975bb44040b6725be3ef7872e2f3e7941e1966848cc1c68c8e"
+                                              },
+                  "web/synth/dx7pitchenv.h":  {
+                                                  "bytes":  640,
+                                                  "sha256":  "13fc9d1185d6a65d3c4aa28ca9e7e53e7f1682dbd783179606fbce1adb955c16"
+                                              },
+                  "web/synth/dx7synth.c":  {
+                                               "bytes":  26528,
+                                               "sha256":  "48d1167a72896f1b84a7b1044f222502b2b4a489ae4c45e3c54d15ed17b32cdb"
+                                           },
+                  "web/synth/dx7synth.h":  {
+                                               "bytes":  437,
+                                               "sha256":  "5ea6e9aaded5e3cf85d82b0c722974b601788e32c920011631d33c7254a6bd88"
+                                           },
+                  "web/synth/fixed.c":  {
+                                            "bytes":  1188,
+                                            "sha256":  "8a4812571a9dc28df96aa1519839062c537281caaf29cb336a2061475c841d3e"
+                                        },
+                  "web/synth/mixer.c":  {
+                                            "bytes":  4338,
+                                            "sha256":  "c4e3f4ac86894f0eb6666cca230073b762e19491db8f73320b8b659a7ea8edab"
+                                        },
+                  "web/synth/mixer.h":  {
+                                            "bytes":  2329,
+                                            "sha256":  "18b28345c8492142a36466e90889189b0722156b6f152dd462ab5056986d2587"
+                                        },
+                  "web/synth/psg.c":  {
+                                          "bytes":  9284,
+                                          "sha256":  "2cdf5a5b993d44ab46a699ce61a3c542801bab618c5326d85235a55867b1f5d4"
+                                      },
+                  "web/synth/sample_metadata.inc":  {
+                                                        "bytes":  3268,
+                                                        "sha256":  "47cfaa9fc1062b9c0a0564897b55b6022fa6f53518885dae1cb1a4dc7947e625"
+                                                    },
+                  "web/synth/sampledrum.c":  {
+                                                 "bytes":  14170,
+                                                 "sha256":  "dc720f9c171cca0a25f21037bf5287324f9c9f35ca20072a65c1e02f440b3a7f"
+                                             },
+                  "web/synth/sea_decode.c":  {
+                                                 "bytes":  2992,
+                                                 "sha256":  "f869882efe51a02c1495d94039191713d115291d7a6a0f3de912d14b503e283a"
+                                             },
+                  "web/synth/sea_encode.h":  {
+                                                 "bytes":  5134,
+                                                 "sha256":  "73ceb8b74e21990d34b780897116f5a6e43aa8e3b59c24f01863f8d3e7ee25ae"
+                                             },
+                  "web/synth/synth_dx7.h":  {
+                                                "bytes":  3895,
+                                                "sha256":  "7cc157025857ae42f2860c4960211abc6c105d40f21666b30c7c821b3f62d14e"
+                                            },
+                  "web/synth/types.h":  {
+                                            "bytes":  406,
+                                            "sha256":  "d6d0ba2f77ceb109b4b4c1a73f7a2cb857a28544eba2a0cdc3491676aadf91b4"
+                                        },
+                  "web/synth/voices.c":  {
+                                             "bytes":  15020,
+                                             "sha256":  "3a6cbfab27aa18e91e43f5330d74eb0a29254aa4371968ee02261e626f785c92"
+                                         }
+              }
+}

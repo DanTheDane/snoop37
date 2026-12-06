@@ -139,9 +139,11 @@ static volatile struct {
     uint8_t enc_last[FM1_NENC], enc_hist[FM1_NENC];
     int16_t enc_cnt[FM1_NENC];   /* transitions, + = B leads */
     int16_t enc_steps[FM1_NENC];
-    uint16_t pad_raw[SMK_NPAD], pad_base[SMK_NPAD], pad_peak[SMK_NPAD];
-    uint8_t pad_st[SMK_NPAD];    /* 0 idle, 1..SMK_PAD_PEAKN collecting the peak, 0x80 on */
-    uint8_t pad_low[SMK_NPAD];
+    uint16_t pad_raw[SMK_NPAD], pad_base[SMK_NPAD], pad_peak[SMK_NPAD];   /* base: the stock gate; peak: its "last" */
+    uint16_t pad_cvel[SMK_NPAD]; /* the stock re-trigger lock: 256 at a release, -1 a sample while idle */
+    int16_t pad_hist[SMK_NPAD][4];   /* the last 4 samples above the floor (oldest first): the rising window */
+    uint8_t pad_st[SMK_NPAD];    /* 0..SMK_PAD_DNJET-1 attack, SMK_PAD_DNJET.. down (+ quiet samples to release) */
+    uint8_t pad_on[SMK_NPAD];    /* the hit was sent (the stock can take a pad down without a note: a lock) */
     uint8_t pad_press[SMK_NPAD]; /* pressure 0..127 while on */
     uint16_t fad_acc[4];         /* faders: 0..1023 IIR */
     uint8_t fader[4];            /* 0..127 */
@@ -450,9 +452,40 @@ static void fm1__frame(void)
 }
 
 /* ---------------------------------------------------------------- analog --- */
-#define SMK_PAD_ON 24u            /* above the baseline: a hit starts */
-#define SMK_PAD_OFF 12u           /* below base + this: released */
-#define SMK_PAD_PEAKN 3u          /* samples (2.4 ms apart) for the peak */
+/* Pad hits: after the stock detector (M-Wave's open firmware, app/board/scan.c pad_prc). An attack starts when the
+ * reading leaves the gate (+ SMK_PAD_ON) and rises SMK_PAD_RISE samples in a row; the hit is sent when the rise ends
+ * (peak above SMK_PAD_FLOOR and the re-trigger lock, the sample after it still at least 1 / SMK_PAD_KEEP of the peak:
+ * a finger stays on the pad, a knock or a shake falls straight back), or after SMK_PAD_DNJET rising samples if the
+ * peak reached SMK_PAD_FULL + the lock. A reading that falls back to the gate first plays nothing (a lone spike).
+ * Released after SMK_PAD_UPJET quiet samples in a row, then locked: the lock starts at SMK_PAD_LOCK and falls 1 a
+ * sample. (Before: one sample 24 above the baseline played a note: a shaken keyboard did.)
+ * Lighter than the stock on two points, as our scan reads a pad every 2.4 ms and a quick tap peaks in a sample or two:
+ * the rise is counted from the gate (the stock: from 300 up, 3 rises in a row), and the peak needs only the floor;
+ * SMK_PAD_KEEP stands for the stock's longer window against a knock.
+ * To tune: lower SMK_PAD_FLOOR = softer hits play; SMK_PAD_RISE 1 = the quickest taps too (less proof against
+ * vibration), 3 = the stock's stiffer window; SMK_PAD_KEEP 3 or 4 = more lenient, 1 = stricter. */
+#define SMK_PAD_FLOOR 250u        /* the peak a hit must pass (stock: the window starts above 300) */
+#define SMK_PAD_RISE 2u           /* rising samples in a row that make an attack (stock: 3 above 300) */
+#define SMK_PAD_KEEP 2u           /* the sample after the peak keeps at least peak / this */
+#define SMK_PAD_ON 10u            /* above the gate: an attack (stock: padgate + 10) */
+#define SMK_PAD_OFF 5u            /* up to the gate + this: quiet (stock: padgate + 5) */
+#define SMK_PAD_DNJET 12u         /* rising windows before a hit is sent at once (stock PADKEY_DNJET) */
+#define SMK_PAD_UPJET 24u         /* quiet samples before the release (stock PADKEY_UPJET) */
+#define SMK_PAD_FULL 512u         /* the peak a long rise must reach (stock: 512 + cvel) */
+#define SMK_PAD_LOCK 256u         /* the re-trigger lock after a release (stock cvel) */
+
+/* after the stock smk37_pad_history_step (a 54-byte kernel in M-Wave's libfm1_engine.a, no source): push the sample
+ * into the 4-sample window (0 = before the attack), return how many steps rise in a row up to it (0..3): the first
+ * sample of an attack counts 1 (from 0), a sample below the one before 0, so a reading that jumps up and down never
+ * gets past 1 */
+static uint32_t smk__pad_rise(volatile int16_t *h, int32_t v)
+{
+    h[0] = h[1];
+    h[1] = h[2];
+    h[2] = h[3];
+    h[3] = (int16_t)v;
+    return h[3] <= h[2] ? 0u : h[2] <= h[1] ? 1u : h[1] <= h[0] ? 2u : 3u;
+}
 
 static void smk__padq(uint32_t pad, uint32_t vel)     /* a pad hit (vel) or release (0): its white key */
 {
@@ -500,43 +533,78 @@ static void smk__padq(uint32_t pad, uint32_t vel)     /* a pad hit (vel) or rele
     fm1_in.notes = fm1_in.knotes | fm1_in.pnotes;
 }
 
-static void smk__pad(uint32_t p, uint32_t raw)
+static void smk__pad_hit(uint32_t p)                  /* the hit: its velocity from the peak */
 {
-    uint32_t base = fm1_in.pad_base[p], st = fm1_in.pad_st[p];
+    fm1_in.pad_on[p] = 1;
+    smk__padq(p, smk_vel7(smk_curve(smk_trim_pad[p], fm1_in.pad_peak[p])));
+}
+
+static void smk__pad(uint32_t p, uint32_t raw)          /* the stock pad_prc, one sample */
+{
+    uint32_t gate, st = fm1_in.pad_st[p], rise;
+    volatile int16_t *h = fm1_in.pad_hist[p];
     fm1_in.pad_raw[p] = (uint16_t)raw;
-    if (st == 0u) {
-        if (raw > base + SMK_PAD_ON) {
-            fm1_in.pad_st[p] = 1;
-            fm1_in.pad_peak[p] = (uint16_t)raw;
-        } else if (base > raw) {
-            fm1_in.pad_base[p] = (uint16_t)(base - 1u);     /* the baseline follows (stock) */
-        } else if (base < smk_trim_pad[p][0]) {
-            fm1_in.pad_base[p] = (uint16_t)(base + 2u);
-        }
-        return;
-    }
-    if (st < 0x80u) {                                       /* the peak of the first samples */
-        if (raw > fm1_in.pad_peak[p])
-            fm1_in.pad_peak[p] = (uint16_t)raw;
-        if (++st < SMK_PAD_PEAKN) {
-            fm1_in.pad_st[p] = (uint8_t)st;
+    gate = fm1_in.pad_base[p];                           /* the gate follows the rest level, at most the trim's first point */
+    if (raw < gate)
+        gate--;
+    else if (gate < smk_trim_pad[p][0])
+        gate += 2u;
+    fm1_in.pad_base[p] = (uint16_t)gate;
+    /* the rising window: every sample above the gate, and on until it is cleared (back at the gate, the release) */
+    rise = raw > gate + SMK_PAD_ON || h[3] ? smk__pad_rise(h, (int32_t)raw) : 0u;
+
+    if (st < SMK_PAD_DNJET) {                            /* attack */
+        if (fm1_in.pad_cvel[p])
+            fm1_in.pad_cvel[p]--;
+        if (raw <= gate + SMK_PAD_ON) {                  /* quiet: no attack, the window cleared */
+            fm1_in.pad_st[p] = 0;
+            fm1_in.pad_peak[p] = 0;
+            h[0] = h[1] = h[2] = h[3] = 0;
             return;
         }
-        fm1_in.pad_st[p] = 0x80;
-        fm1_in.pad_low[p] = 0;
-        smk__padq(p, smk_vel7(smk_curve(smk_trim_pad[p], fm1_in.pad_peak[p])));
+        if (fm1_in.pad_peak[p] < raw)
+            fm1_in.pad_peak[p] = (uint16_t)raw;
+        if (rise >= SMK_PAD_RISE) {                      /* still rising */
+            if (++st >= SMK_PAD_DNJET) {
+                st = SMK_PAD_DNJET;                      /* down: with the note if the peak is high enough */
+                if (fm1_in.pad_peak[p] >= SMK_PAD_FULL + fm1_in.pad_cvel[p])
+                    smk__pad_hit(p);
+            }
+            fm1_in.pad_st[p] = (uint8_t)st;
+        } else if (st > 0u) {                            /* the rise ended: a hit if above the floor and the lock */
+            if (fm1_in.pad_peak[p] > SMK_PAD_FLOOR && fm1_in.pad_peak[p] > fm1_in.pad_cvel[p] &&
+                raw * SMK_PAD_KEEP >= fm1_in.pad_peak[p]) {
+                fm1_in.pad_st[p] = SMK_PAD_DNJET;
+                smk__pad_hit(p);
+            } else {
+                fm1_in.pad_st[p] = 0;
+                fm1_in.pad_peak[p] = 0;
+            }
+        } else {
+            fm1_in.pad_peak[p] = 0;                      /* (no rise yet: the peak waits for one) */
+        }
         return;
     }
-    fm1_in.pad_press[p] = (uint8_t)(raw <= 0x200u ? raw >> 4 : (raw - 0x200u) / 4u + 32u > 127u ? 127u
-                                                                      : (raw - 0x200u) / 4u + 32u);
-    if (raw < base + SMK_PAD_OFF) {
-        if (++fm1_in.pad_low[p] >= 2u) {
+    /* down */
+    if (fm1_in.pad_on[p])
+        fm1_in.pad_press[p] = (uint8_t)(raw <= 0x200u ? raw >> 4 : (raw - 0x200u) / 4u + 32u > 127u ? 127u
+                                                                          : (raw - 0x200u) / 4u + 32u);
+    if (raw <= gate + SMK_PAD_OFF) {
+        if (++st >= SMK_PAD_DNJET + SMK_PAD_UPJET) {     /* released: locked for a while */
             fm1_in.pad_st[p] = 0;
+            fm1_in.pad_peak[p] = 0;
+            fm1_in.pad_cvel[p] = SMK_PAD_LOCK;
+            h[0] = h[1] = h[2] = h[3] = 0;
             fm1_in.pad_press[p] = 0;
-            smk__padq(p, 0);
+            if (fm1_in.pad_on[p]) {
+                fm1_in.pad_on[p] = 0;
+                smk__padq(p, 0);
+            }
+        } else {
+            fm1_in.pad_st[p] = (uint8_t)st;
         }
     } else {
-        fm1_in.pad_low[p] = 0;
+        fm1_in.pad_st[p] = SMK_PAD_DNJET;
     }
 }
 
